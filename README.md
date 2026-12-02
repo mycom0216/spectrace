@@ -20,7 +20,7 @@ data/requirements/  요구사항서 2개 (### FR-xx 제목)
 data/tests/         테스트케이스 2개 (### TC-xx 제목, '- 검증: FR-xx' 줄)
 src/spectrace/      chunker · trace · bm25 · rag · evaluate · cli · server
 eval/golden.json    골든셋 (답변 13 + 기권 5)
-docs/               요구사항 분석서·명세서, 개발일정표, 포트폴리오, 순서도
+docs/               요구사항 분석서·명세서, 데이터 정의서, 개발일정표, 포트폴리오, 순서도
 ```
 
 ## 동작
