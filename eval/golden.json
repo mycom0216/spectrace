@@ -1,0 +1,20 @@
+[
+  {"question": "FR-03은 어떤 테스트로 검증되나?", "expect": ["req-order:FR-03"], "must_include": ["TC-04", "TC-05"]},
+  {"question": "FR-11을 검증하는 테스트는?", "expect": ["req-account:FR-11"], "must_include": ["TC-11"]},
+  {"question": "테스트가 없는 요구사항은?", "expect": ["req-order:FR-05"], "must_include": ["FR-05", "FR-10", "NFR-02"]},
+  {"question": "TC-03은 어떤 요구사항을 검증하나?", "expect": ["tc-order:TC-03"], "must_include": ["FR-02", "FR-06"]},
+  {"question": "TC-07은 무엇을 검증하나요?", "expect": ["tc-order:TC-07"], "must_include": ["미기재"]},
+  {"question": "결제 승인은 언제 결제완료로 바꾸나요?", "expect": ["req-order:FR-03"]},
+  {"question": "계정 잠금 조건은 무엇인가요?", "expect": ["req-account:FR-11", "tc-account:TC-11"]},
+  {"question": "비밀번호 재설정 링크 유효시간은?", "expect": ["req-account:FR-09", "tc-account:TC-12"]},
+  {"question": "주문 취소하면 환불은 언제 되나요?", "expect": ["req-order:FR-04", "tc-order:TC-06"]},
+  {"question": "응답 시간 기준이 어떻게 되나요?", "expect": ["req-order:NFR-01", "tc-account:TC-13"]},
+  {"question": "회원 탈퇴하면 개인정보는 어떻게 되나요?", "expect": ["req-account:FR-10", "tc-account:TC-14"]},
+  {"question": "재고 부족하면 어떻게 되나요?", "expect": ["req-order:FR-02", "req-order:FR-06", "tc-order:TC-03"]},
+  {"question": "비밀번호는 어떻게 저장해야 하나요?", "expect": ["req-account:NFR-02"]},
+  {"question": "점심 메뉴 추천해줘", "expect": null},
+  {"question": "FR-99는 어떤 테스트로 검증되나?", "expect": null},
+  {"question": "쿠버네티스 배포 절차 알려줘", "expect": null},
+  {"question": "신입 사원 연차 규정은?", "expect": null},
+  {"question": "환율 계산 방법을 알려줘", "expect": null}
+]
