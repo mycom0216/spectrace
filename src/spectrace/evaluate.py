@@ -9,7 +9,8 @@ from pathlib import Path
 
 from .rag import SpecTrace
 
-DEFAULT_GOLDEN = Path(__file__).resolve().parents[2] / "eval" / "golden.json"
+_bundled_golden = Path(__file__).resolve().parent / "_eval" / "golden.json"
+DEFAULT_GOLDEN = _bundled_golden if _bundled_golden.is_file() else Path(__file__).resolve().parents[2] / "eval" / "golden.json"
 
 
 def run_eval(mate: SpecTrace, golden_path: str | Path = DEFAULT_GOLDEN) -> dict:

@@ -8,7 +8,10 @@ from .bm25 import BM25, tokenize
 from .chunker import Chunk, load_chunks
 from .trace import ID_RE, Matrix, build_matrix, natural_key
 
-DEFAULT_DATA = Path(__file__).resolve().parents[2] / "data"
+# The wheel includes resources alongside the module; source checkouts
+# keep the original dataset location.
+_bundled_corpus = Path(__file__).resolve().parent / "_docs"
+DEFAULT_DATA = _bundled_corpus if _bundled_corpus.is_dir() else Path(__file__).resolve().parents[2] / "data"
 ABSTAIN_MSG = "근거 문서에서 답을 찾지 못했습니다. 요구사항서/테스트케이스 담당자에게 문의하세요."
 UNCOVERED_RE = re.compile(r"(테스트|TC).{0,8}(없|미)|미검증|커버되지|검증되지|테스트되지|누락")
 

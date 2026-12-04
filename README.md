@@ -14,6 +14,8 @@ python -m spectrace serve     # http://127.0.0.1:8000
 python -m unittest discover -s tests
 ```
 
+설치 후에는 `python -m pip install .`을 실행하고, 다른 디렉터리에서도 `spectrace eval`로 내장 예제의 평가를 실행할 수 있습니다.
+
 ## 구조
 ```
 data/requirements/  요구사항서 2개 (### FR-xx 제목)

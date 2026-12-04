@@ -8,5 +8,17 @@ dependencies = []
 [project.scripts]
 spectrace = "spectrace.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["spectrace", "spectrace._docs", "spectrace._docs.requirements", "spectrace._docs.tests", "spectrace._eval"]
+
+[tool.setuptools.package-dir]
+"spectrace" = "src/spectrace"
+"spectrace._docs" = "data"
+"spectrace._docs.requirements" = "data/requirements"
+"spectrace._docs.tests" = "data/tests"
+"spectrace._eval" = "eval"
+
+[tool.setuptools.package-data]
+"spectrace._docs.requirements" = ["*.md"]
+"spectrace._docs.tests" = ["*.md"]
+"spectrace._eval" = ["*.json"]
