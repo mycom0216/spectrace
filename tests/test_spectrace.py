@@ -32,6 +32,7 @@ class TestSpecTrace(unittest.TestCase):
         self.assertEqual(m.unlinked_tcs, ["TC-07", "TC-14"])
         self.assertEqual(m.coverage["FR-03"], ["TC-04", "TC-05"])
 
+    # 요구사항에 테스트가 전혀 없는 경우와 링크가 존재하지만 대상 테스트를 찾을 수 없는 경우는 고칠 위치가 다르다.
     def test_matrix_dangling_reference(self):
         cs = split_markdown("r", "### FR-01 가\n- x") + \
             split_markdown("t", "### TC-01 나\n- 검증: FR-01, FR-77")
