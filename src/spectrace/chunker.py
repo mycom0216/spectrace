@@ -38,6 +38,7 @@ def split_markdown(doc: str, text: str) -> list[Chunk]:
     def flush() -> None:
         body = "\n".join(buf).strip()
         if body:
+            # 요구사항과 테스트는 문서명과 구조화 ID로 인용한다. ID가 없는 설명 섹션에만 문서 내부 순번을 대체값으로 쓴다.
             ref = f"{doc}:{ident}" if ident else f"{doc}#{len(chunks) + 1}"
             chunks.append(Chunk(ref, doc, ident, name, heading, body, title, _kind(ident)))
 

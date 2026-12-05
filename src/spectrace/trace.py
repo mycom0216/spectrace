@@ -9,6 +9,7 @@ ID_RE = re.compile(r"(?<![A-Za-z0-9])(?:NFR|FR|TC)-\d+", re.I)
 _VERIFY_RE = re.compile(r"^\s*[-*]?\s*검증\s*[:：]\s*(.+)$", re.M)
 
 
+# ID 뒤 숫자를 정수로 비교하면 FR-2가 FR-10 앞에 온다. 문자열 그대로 정렬할 때 생기는 보고서 순서의 어긋남을 피한다.
 def natural_key(ident: str) -> tuple[str, int]:
     prefix, _, num = ident.partition("-")
     return (prefix, int(num) if num.isdigit() else 0)
@@ -50,6 +51,7 @@ def build_matrix(chunks: list[Chunk]) -> Matrix:
     dangling: list[tuple[str, str]] = []
     coverage: dict[str, list[str]] = {rid: [] for rid in reqs}
     for tid in sorted(tcs, key=natural_key):
+        # 본문의 모든 ID 언급을 링크로 삼지 않는다. 구조화된 검증 줄에 적은 ID만 요구사항과 연결한다.
         m = _VERIFY_RE.search(tcs[tid].text)
         if not m:
             unlinked.append(tid)
@@ -62,6 +64,7 @@ def build_matrix(chunks: list[Chunk]) -> Matrix:
                 continue
             ids.append(rid)
             if rid in reqs:
+                # 실제로 선언된 요구사항만 커버리지에 포함한다. 철자 실수나 삭제된 요구사항은 미존재 참조로 따로 남겨 잘못된 커버 증가를 방지한다.
                 coverage[rid].append(tid)
             else:
                 dangling.append((tid, rid))
