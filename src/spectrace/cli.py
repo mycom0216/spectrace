@@ -25,6 +25,7 @@ def main(argv: list[str] | None = None) -> int:
         r = mate.ask(args.question)
         print(r.text)
         print("\n(기권)" if r.abstained else "\n근거: " + ", ".join(c.ref for c in r.citations))
+    # 요구사항 행과 테스트 링크는 문서 구조에서 만든 추적표이므로 질문 생성·검색 없이 직접 보고서로 출력할 수 있다.
     elif args.cmd == "matrix":
         print(mate.matrix.to_markdown())
     elif args.cmd == "eval":

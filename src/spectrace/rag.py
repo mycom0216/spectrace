@@ -58,6 +58,7 @@ class SpecTrace:
         for raw in ID_RE.findall(question):
             if raw.upper() not in ids:
                 ids.append(raw.upper())
+        # 명시 ID를 묻는 질문은 텍스트 유사도로 추측하지 않는다. 추적표에서 정확히 찾고, 미연결 확인과 일반 근거 검색은 그 뒤에 다른 경로로 처리한다.
         if ids:
             return self._trace(question, ids)
         if UNCOVERED_RE.search(question):
@@ -87,6 +88,7 @@ class SpecTrace:
             else:
                 unknown.append(i)
                 lines.append(f"문서에 {i} 항목이 없습니다.")
+        # 여러 ID를 같이 물으면 찾은 항목의 근거는 제공하고 없는 항목은 명시한다. 전부 없는 요청만 전체 기권으로 분류한다.
         if len(unknown) == len(ids):
             return Answer(q, True, "\n".join(lines), "abstain", 0.0)
         return Answer(q, False, "\n".join(lines), "trace", 1.0, cites)

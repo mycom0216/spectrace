@@ -51,6 +51,7 @@ class BM25:
                     f + self.k1 * (1 - self.b + self.b * dl / self.avg))
         return s
 
+    # 가이드 각 청크의 점수를 비교하되 양수 후보만 반환한다. 단어가 하나도 겹치지 않는 청크를 top-k 빈자리 채우기용 근거로 내보내지 않는다.
     def search(self, query: str, k: int = 3) -> list[tuple[int, float]]:
         q = tokenize(query)
         ranked = sorted(((i, self.score(q, i)) for i in range(self.n)),

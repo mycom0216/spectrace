@@ -31,6 +31,7 @@ def run_eval(mate: SpecTrace, golden_path: str | Path = DEFAULT_GOLDEN) -> dict:
             h3 += 1
         else:
             misses.append(it["question"])
+        # 정답 인용을 찾았는지와 답변에 반드시 필요한 사실이 포함됐는지는 분리한다. 내용 조건이 있는 문항만 그 비율의 분모로 쓴다.
         if it.get("must_include"):
             checks += 1
             if all(s in a.text for s in it["must_include"]):

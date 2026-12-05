@@ -51,4 +51,5 @@ def make_handler(mate: SpecTrace):
 
 def serve(mate: SpecTrace, port: int = 8000) -> None:
     print(f"SpecTrace on http://127.0.0.1:{port}")
+    # 네트워크에 서비스로 공개하지 않는 로컬 학습 UI다. CLI처럼 메모리의 같은 인덱스와 추적표를 사용한다.
     HTTPServer(("127.0.0.1", port), make_handler(mate)).serve_forever()
