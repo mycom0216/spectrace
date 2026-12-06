@@ -53,6 +53,8 @@ class SpecTrace:
         return cls(load_chunks(path), **kw)
 
     # ---- 라우팅 ----
+    # 명시된 요구사항 ID로 연결을 따라가는 일과 일반 문장으로 문서를 검색하는 일은 다른 경로입니다.
+    # 추적 행을 검토할 때는 같은 주제라는 이유만으로 연결을 만들지 말고 어떤 요구사항 ID가 근거인지 확인합니다.
     def ask(self, question: str) -> Answer:
         ids: list[str] = []
         for raw in ID_RE.findall(question):
